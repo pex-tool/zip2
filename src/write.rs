@@ -575,6 +575,17 @@ impl<T: FileOptionExtension> FileOptions<'_, T> {
         self
     }
 
+    /// Set the permissions for the new file.
+    ///
+    /// This method takes the mode bits as-is. Prefer `unix_permissions` unless you have a need
+    /// to preserve higher file mode bits.
+    #[must_use]
+    pub const fn raw_unix_permissions(mut self, mode: u32) -> Self {
+        self.permissions = Some(mode);
+        self
+    }
+
+
     /// Set whether the new file's compressed and uncompressed size is less than 4 GiB.
     ///
     /// If set to `false` and the file exceeds the limit, an I/O error is thrown and the file is
